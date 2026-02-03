@@ -1,0 +1,20 @@
+# Example Kafka cluster configuration
+# Copy this to ~/.kafka-ai/config.yaml and customize
+
+clusters:
+  # Local development cluster
+  local:
+    bootstrap_servers: localhost:9092
+    security_protocol: PLAINTEXT
+  
+  # Production cluster with SASL authentication
+  production:
+    bootstrap_servers: kafka-prod.example.com:9093
+    security_protocol: SASL_SSL
+    sasl_mechanism: PLAIN
+    sasl_username: your_username
+    sasl_password: your_password
+    schema_registry_url: https://schema-registry.example.com
+
+# Default cluster to use when --cluster is not specified
+default_cluster: local
